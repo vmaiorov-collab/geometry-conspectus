@@ -12,6 +12,7 @@
 #include "../code/delaunay.hpp"
 #include "../code/geo3d.hpp"
 #include "../code/numeric.hpp"
+#include "../code/trig.hpp"
 
 mt19937_64 rng(20261227);
 ll R(ll l, ll r) { return uniform_int_distribution<ll>(l, r)(rng); }
@@ -597,14 +598,77 @@ void testNumeric() {
     }
 }
 
-// Без аргументов — все группы подряд; с номером (0..11) — одна группа
+void testTrig() {
+    for (int it = 0; it < 100000; it++) {
+        ld x = U(-50, 50), a = U(-50, 50), b = U(-50, 50);
+        ld n = normAngle(x), d = angleDiff(a, b);
+        CHECK(0 <= n && n < 2 * PI && near(sinl(n), sinl(x)) && near(cosl(n), cosl(x)));
+        CHECK(fabsl(d) <= PI + 1e-12L && near(sinl(a + d), sinl(b)) && near(cosl(a + d), cosl(b)));
+        CHECK(near(toDeg(toRad(x)), x));
+        // дуга: целочисленная модель на круге из 360 градусов
+        int p = R(-720, 720), q = R(-720, 720), r = R(-720, 720);
+        auto m = [](int v) { return (v % 360 + 360) % 360; };
+        CHECK(inArc(toRad(r), toRad(p), toRad(q)) == (m(r - p) <= m(q - p)));
+        // треугольник по координатам
+        pd A = rd(5), B = rd(5), C = rd(5);
+        if (fabsl(cross(A, B, C)) < 0.05L) continue;
+        ld sa = len(B - C), sb = len(C - A), sc = len(A - B), alpha = fabsl(angle(B - A, C - A));
+        CHECK(near(angleBySides(sa, sb, sc), alpha) && near(thirdSide(sb, sc, alpha), sa));
+        auto v = sideSSA(sa, sb, alpha);
+        bool found = false;
+        for (ld c : v) {
+            found |= near(c, sc, 1e-6L);
+            CHECK(c > 0 && near(thirdSide(sb, c, alpha), sa, 1e-6L));
+        }
+        CHECK(found);
+        ld u = U(-3, 3), w = U(-3, 3), c = U(-5, 5);
+        if (hypotl(u, w) < 0.1L || fabsl(fabsl(c) - hypotl(u, w)) < 1e-4L) continue;
+        auto z = solveTrig(u, w, c);
+        CHECK(z.size() == (fabsl(c) < hypotl(u, w) ? 2u : 0u));
+        for (ld t : z) CHECK(0 <= t && t < 2 * PI && near(u * cosl(t) + w * sinl(t), c));
+    }
+    CHECK(sideSSA(5, 6, toRad(30)).size() == 2 && sideSSA(3, 6, toRad(30)).size() == 1);
+    CHECK(sideSSA(2, 6, toRad(30)).empty() && sideSSA(7, 6, toRad(30)).size() == 1);
+    CHECK(solveTrig(1, 0, 1).size() == 1 && solveTrig(3, 4, 5).size() == 1 && solveTrig(3, 4, -5).size() == 1);
+    for (int it = 0; it < 20000; it++) {          // касание: ровно один ответ
+        ld b = U(0.5, 5), A = U(0.1, 1.4), u = U(0.5, 3), w = U(-3, 3), s = R(0, 1) ? 1 : -1;
+        auto v = sideSSA(b * sinl(A), b, A), z = solveTrig(u, w, s * hypotl(u, w));
+        CHECK(v.size() == 1 && near(v[0], b * cosl(A)));
+        CHECK(z.size() == 1 && near(u * cosl(z[0]) + w * sinl(z[0]), s * hypotl(u, w)));
+    }
+    CHECK(normAngle(-1e-30L) == 0 && inArc(-1e-12L, 0, 1));
+    for (int n = 3; n < 60; n++) {
+        auto p = regularPolygon(n, rd(5), 3, U(0, 6));
+        ld s = 0;
+        for (int i = 0; i < n; i++) {
+            s += cross(p[i], p[(i + 1) % n]) / 2;
+            CHECK(near(len(p[(i + 1) % n] - p[i]), 6 * sinl(PI / n)));
+        }
+        CHECK(near(s, n * 9 * sinl(2 * PI / n) / 2));
+    }
+    // разборы из конспекта: перебор поворотов против формулы
+    for (int n = 2; n < 40; n++) {
+        auto p = regularPolygon(2 * n, {0, 0}, 1 / (2 * sinl(PI / (2 * n))));
+        ld best = 1e9L;
+        const int K = 2000;
+        for (int k = 0; k <= K; k++) {
+            ld t = PI / n * k / K, w = 0, h = 0;
+            for (pd q : p) { pd z = rotate(q, t); w = max(w, z.x), h = max(h, z.y); }
+            best = min(best, 2 * max(w, h));
+        }
+        CHECK(near(best, n % 2 ? 1 / (2 * sinl(PI / (4 * n))) : 1 / tanl(PI / (2 * n)), 1e-6L));
+    }
+}
+
+// Без аргументов — все группы подряд; с номером (0..12) — одна группа
 int main(int argc, char** argv) {
     pair<const char*, void (*)()> all[] = {
         {"точки и векторы", testBase}, {"прямые и отрезки", testLines}, {"многоугольники", testPolygon},
         {"окружности", testCircles}, {"выпуклая оболочка", testHull}, {"калиперы и Минковский", testCalipers},
         {"сканирующая прямая", testSweep}, {"полуплоскости", testHalfplanes}, {"окружности-2", testCircles2},
-        {"триангуляция и Делоне", testDelaunay}, {"3D", test3D}, {"численные методы", testNumeric}};
-    for (int i = 0; i < 12; i++) {
+        {"триангуляция и Делоне", testDelaunay}, {"3D", test3D}, {"численные методы", testNumeric},
+        {"тригонометрия", testTrig}};
+    for (int i = 0; i < 13; i++) {
         if (argc > 1 && atoi(argv[1]) != i) continue;
         ll was = checks;
         all[i].second();

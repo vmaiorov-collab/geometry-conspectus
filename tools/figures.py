@@ -879,3 +879,101 @@ def eps_fig():
     x = meet((0, .2), (3.6, 1.8), (.4, 1.9), (3.2, 0))
     s.circle(x, .1, RED, 1.4, .4).text((1.9, 0), "нормальный угол", GREEN, 14, 0, 22)
     return s.svg(), "Одна и та же погрешность прямых даёт разную погрешность точки: в формуле делим на синус угла."
+
+
+# ---------- 0. Тригонометрия ----------
+@fig
+def right_triangle():
+    s = S(440, 240, "Прямоугольный треугольник: синус и косинус острого угла", 60, 190, 50)
+    a, b, c = (0, 0), (6, 0), (6, 3)
+    s.poly([a, b, c], BLUE).right(b, a, c).arc(a, 1.2, 0, math.degrees(math.atan2(3, 6)), YELLOW)
+    s.text((1.55, .28), "φ", YELLOW, 18, 0, 4).text((3, 0), "прилежащий: c·cos φ", GREEN, 15, 0, 22).text((3, 1.5), "c", TEXT, 18, -8, -8)
+    s.text((6, 1.5), "c·sin φ", RED, 15, 32, 5)
+    return s.svg(), "Гипотенуза $c$ и угол $\\varphi$ сразу дают оба катета. Это самое частое применение синуса и косинуса."
+
+
+@steps
+def unit_circle():
+    s = S(760, 330, "Единичная окружность и график синуса", 150, 165, 115)
+    fr, x0, kx = [], 2.0, 3.0 / 360
+    for d in range(0, 361, 15):
+        p = pol(O, 1, d)
+        s.circle(O, 1, MUTED, 2, 0).seg((-1.2, 0), (1.2, 0), MUTED, 1.4).seg((0, -1.25), (0, 1.25), MUTED, 1.4)
+        s.seg((x0, 0), (x0 + 3.1, 0), MUTED, 1.4).seg((x0, -1.2), (x0, 1.2), MUTED, 1.4)
+        for t in (90, 180, 270, 360):
+            s.text((x0 + t * kx, 0), f"{t}°", MUTED, 12, 0, 17)
+        if d:
+            s.arc(O, .28, 0, min(d, 359.9), YELLOW, 2.4)
+            s.poly([(x0 + t * kx, math.sin(math.radians(t))) for t in range(0, d + 1, 3)], RED, 3, 0, close=False)
+        s.seg(O, p, TEXT, 2.4).seg(O, (p[0], 0), GREEN, 5).seg((p[0], 0), p, RED, 4)
+        q = (x0 + d * kx, p[1])
+        s.seg(p, q, MUTED, 1.2, "4 5").seg((q[0], 0), q, RED, 4).dot(p, "", YELLOW, r=6).dot(q, "", YELLOW, r=5)
+        fr.append((s.frame(), f"φ = {d}°: cos φ = {p[0]+0:.3f} (зелёный), sin φ = {p[1]+0:.3f} (красный).".replace("-0.000", "0.000").replace("-", "−")))
+    return s, fr
+
+
+@fig
+def addition_fig():
+    s = S(440, 280, "Поворот точки на угол бета", 70, 235, 190)
+    a, b = 28, 40
+    p, q = pol(O, 1, a), pol(O, 1, a + b)
+    s.arc(O, 1, 0, 90, MUTED, 1.6).seg(O, (1.15, 0), MUTED, 1.4).seg(O, (0, 1.1), MUTED, 1.4)
+    s.arrow(O, p, BLUE).arrow(O, q, YELLOW).arc(O, .3, 0, a, BLUE).arc(O, .36, a, a + b, ORANGE)
+    s.text(pol(O, .4, a / 2), "α", BLUE, 17, 0, 5).text(pol(O, .46, a + b / 2), "β", ORANGE, 17, 0, 5)
+    s.dot(p, "(cos α, sin α)", BLUE, 8, -4, 4, 14).dot(q, "(cos(α+β), sin(α+β))", YELLOW, 8, -8, 4, 14)
+    return s.svg(), "Жёлтая точка получена из синей поворотом на $\\beta$. Координаты после поворота дают формулы сложения."
+
+
+@fig
+def triangle_laws():
+    s = S(440, 280, "Обозначения в треугольнике и описанная окружность", 215, 145, 112)
+    A, B, C = pol(O, 1, 205), pol(O, 1, 335), pol(O, 1, 75)
+    s.circle(O, 1, MUTED, 1.6, 0).poly([A, B, C], BLUE).seg(O, B, ORANGE, 2, "5 5").dot(O, "O", ORANGE, -4, -9, 3.5, 14)
+    s.text(mul(add(O, B), .5), "R", ORANGE, 16, 2, -7)
+    for p, q, r, t in ((B, C, A, "a"), (C, A, B, "b"), (A, B, C, "c")):
+        m = mul(add(p, q), .5)
+        s.text(add(m, mul(unit(sub(m, r)), .1)), t, GREEN, 18, 0, 5)
+    for p, t in ((A, "A"), (B, "B"), (C, "C")):
+        s.dot(p, "").text(mul(p, 1.12), t, TEXT, 17, 0, 5)
+    return s.svg(), "Сторона $a$ лежит против угла $A$, $b$ против $B$, $c$ против $C$. $R$ — радиус описанной окружности."
+
+
+@fig
+def ssa_fig():
+    s = S(520, 250, "Два треугольника по двум сторонам и углу не между ними", 50, 200, 50)
+    A, b, al, a = O, 5, 35, 3.3
+    C = pol(A, b, al)
+    m, d = b * math.cos(math.radians(al)), math.sqrt(a * a - C[1] ** 2)
+    s.seg(A, (8.6, 0), MUTED, 2).seg(A, C, BLUE, 3).seg(C, (m, 0), MUTED, 1.6, "5 5")
+    for x, t in ((m - d, "B_1"), (m + d, "B_2")):
+        s.seg(C, (x, 0), GREEN, 3).dot((x, 0), t, GREEN, 0, 22)
+    s.arc(A, .9, 0, al, YELLOW).text((1.25, .35), "A", YELLOW, 16, 0, 5).dot(A, "").dot(C, "C", dy=-10, dx=0)
+    s.text(mul(C, .5), "b", BLUE, 17, -8, -8).text((m + d / 2, C[1] / 2), "a", GREEN, 17, 12, -4).text((m - d / 2, C[1] / 2), "a", GREEN, 17, -12, -4).text((m, C[1] / 2), "h", MUTED, 15, 9, 14)
+    return s.svg(), "Окружность радиуса $a$ с центром $C$ пересекает луч дважды, если $h\\lt a\\lt b$."
+
+
+@fig
+def arc_diff():
+    s = S(520, 270, "Кратчайший поворот между углами", 130, 130, 85)
+    for ox, a, b, t in ((130, 350, 370, "350° → 10°: +20°"), (385, 40, 280, "40° → 280°: −120°")):
+        s.at(ox, 120)
+        s.circle(O, 1, MUTED, 1.6, 0).arrow(O, pol(O, 1, a), BLUE).arrow(O, pol(O, 1, b), GREEN)
+        s.arc(O, .6, *((a, b) if b - a < 180 else (b, a + 360)), YELLOW, 4)
+        s.text(pol(O, 1.17, a), "a", BLUE, 17, 0, 5).text(pol(O, 1.17, b), "b", GREEN, 17, 0, 5)
+        s.px(ox, 256, t, YELLOW, 15)
+    return s.svg(), "Простая разность $b-a$ дала бы $-340^\\circ$ и $240^\\circ$. Нужен остаток, ближайший к нулю."
+
+
+@fig
+def ring_fig():
+    s = S(440, 300, "Кольцо касающихся окружностей", 220, 150, 62)
+    n = 8
+    k = math.sin(math.pi / n)
+    r = k / (1 - k)
+    s.circle(O, 1, BLUE)
+    for i in range(n):
+        s.circle(pol(O, 1 + r, 360 * i / n + 22.5), r, GREEN, 2)
+    p, q = pol(O, 1 + r, 22.5), pol(O, 1 + r, -22.5)
+    s.poly([O, p, q], YELLOW, 2, .2).seg(O, (p[0], 0), MUTED, 1.6, "5 5").dot(O, "O", dx=-9, dy=5)
+    s.text((p[0], p[1] / 2), "r", RED, 17, 10, 5).text(mul(p, .4), "R + r", YELLOW, 15, -16, -14)
+    return s.svg(), "Половина угла между соседними центрами равна $\\pi/n$, против неё лежит катет $r$."

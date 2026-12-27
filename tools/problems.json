@@ -215,6 +215,26 @@
   "1578I": [
    "Interactive Rays",
    3300
+  ],
+  "1100C": [
+   "NN and the Optical Illusion",
+   1200
+  ],
+  "1354C1": [
+   "Simple Polygon Embedding",
+   1400
+  ],
+  "1354C2": [
+   "Not So Simple Polygon Embedding",
+   2000
+  ],
+  "257C": [
+   "View Angle",
+   1800
+  ],
+  "630P": [
+   "Area of a Star",
+   2100
   ]
  },
  "cses": {

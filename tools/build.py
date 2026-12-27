@@ -142,6 +142,11 @@ def read(path):
     return meta
 
 
+def num(L):
+    """Номер темы — из имени файла: 00 — тригонометрия, дальше 1, 2, …"""
+    return int(L["file"][:2])
+
+
 def plain(s):
     return html.unescape(re.sub(r"<[^>]+>|\$", "", s)).strip()
 
@@ -168,11 +173,11 @@ def lesson(i, L, lessons, ids):
     pager = ""
     if i > 0:
         p = lessons[i - 1]
-        pager += f'<a class="prev" href="{p["file"]}"><small>← тема {i}</small><b>{p["title"]}</b></a>'
+        pager += f'<a class="prev" href="{p["file"]}"><small>← тема {num(p)}</small><b>{p["title"]}</b></a>'
     if i + 1 < len(lessons):
         n = lessons[i + 1]
-        pager += f'<a class="next" href="{n["file"]}"><small>тема {i+2} →</small><b>{n["title"]}</b></a>'
-    title = f'{i+1}. {L["title"]}'
+        pager += f'<a class="next" href="{n["file"]}"><small>тема {num(n)} →</small><b>{n["title"]}</b></a>'
+    title = f'{num(L)}. {L["title"]}'
     return f"""<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -216,14 +221,14 @@ def index(lessons):
     groups = []
     for lv, (name, color) in LEVELS.items():
         cards = []
-        for i, L in enumerate(lessons):
+        for L in lessons:
             if L["level"] != lv:
                 continue
             items = "".join(f"<li>{c.strip()}</li>" for c in L["cards"].split("|"))
-            cards.append(f'<a class="pcard" href="notes/{L["file"]}"><div class="ph"><span class="badge" style="background:var({color})">{i+1}</span>'
+            cards.append(f'<a class="pcard" href="notes/{L["file"]}"><div class="ph"><span class="badge" style="background:var({color})">{num(L)}</span>'
                          f'<h3>{L["title"]}</h3></div><ul class="tl">{items}</ul><div class="pf"><span>рисунков: {L["body"].count("§") // 2}</span><em>→</em></div></a>')
         groups.append(f'<h2 class="big">{name}</h2>\n<nav class="pgrid">{"".join(cards)}</nav>')
-    desc = "Конспекты по вычислительной геометрии для олимпиадного программирования: от векторов до триангуляции Делоне и 3D. Формулы, доказательства, рисунки, проверенный код на C++."
+    desc = "Конспекты по вычислительной геометрии для олимпиадного программирования: от тригонометрии и векторов до триангуляции Делоне и 3D. Формулы, доказательства, рисунки, проверенный код на C++."
     return f"""<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -248,7 +253,7 @@ def index(lessons):
   <div class="hl"><div class="hmain">
     <span class="chip">Олимпиадное программирование</span>
     <h1>Геометрия <span class="hi">с нуля</span></h1>
-    <p>{len(lessons)} конспектов: от векторного произведения до триангуляции Делоне. С доказательствами, рисунками и кодом на C++, который прошёл стресс-тесты.</p>
+    <p>{len(lessons)} конспектов: от синуса и косинуса до триангуляции Делоне. С доказательствами, рисунками и кодом на C++, который прошёл стресс-тесты.</p>
   </div></div>
 </section>
 
