@@ -1,0 +1,288 @@
+{
+ "cf": {
+  "127A": [
+   "Wasted Time",
+   900
+  ],
+  "598C": [
+   "Nearest vectors",
+   2300
+  ],
+  "552D": [
+   "Vanya and Triangles",
+   1900
+  ],
+  "55E": [
+   "Very simple problem",
+   2500
+  ],
+  "1284E": [
+   "New Year and Castle Construction",
+   2500
+  ],
+  "498A": [
+   "Crazy Town",
+   1700
+  ],
+  "961D": [
+   "Pair Of Lines",
+   2000
+  ],
+  "1163C2": [
+   "Power Transmission (Hard Edition)",
+   1900
+  ],
+  "1032D": [
+   "Barcelonian Distance",
+   1900
+  ],
+  "1036E": [
+   "Covered Points",
+   2400
+  ],
+  "613A": [
+   "Peter and Snow Blower",
+   1900
+  ],
+  "166B": [
+   "Polygons",
+   2100
+  ],
+  "975E": [
+   "Hag's Khashba",
+   2600
+  ],
+  "280A": [
+   "Rectangle Puzzle",
+   2000
+  ],
+  "437E": [
+   "The Child and Polygon",
+   2500
+  ],
+  "40A": [
+   "Find Color",
+   1300
+  ],
+  "908C": [
+   "New Year and Curling",
+   1500
+  ],
+  "1C": [
+   "Ancient Berland Circus",
+   2100
+  ],
+  "600D": [
+   "Area of Two Circles' Intersection",
+   2000
+  ],
+  "1059D": [
+   "Nature Reserve",
+   2200
+  ],
+  "8D": [
+   "Two Friends",
+   2600
+  ],
+  "2C": [
+   "Commentator problem",
+   2600
+  ],
+  "1158D": [
+   "Winding polygonal line",
+   2600
+  ],
+  "70D": [
+   "Professor's task",
+   2700
+  ],
+  "1017E": [
+   "The Supersonic Rocket",
+   2400
+  ],
+  "1142C": [
+   "U2",
+   2400
+  ],
+  "681E": [
+   "Runaway to a Shadow",
+   2500
+  ],
+  "87E": [
+   "Mogohu-Rea Idol",
+   2600
+  ],
+  "1195F": [
+   "Geometers Anonymous Club",
+   2500
+  ],
+  "1841F": [
+   "Monocarp and a Strategic Game",
+   2700
+  ],
+  "682E": [
+   "Alyona and Triangles",
+   2600
+  ],
+  "1299B": [
+   "Aerodynamic",
+   1800
+  ],
+  "1359F": [
+   "RC Kaboom Show",
+   2900
+  ],
+  "1401E": [
+   "Divide Square",
+   2400
+  ],
+  "1019D": [
+   "Large Triangle",
+   2700
+  ],
+  "1146H": [
+   "Satanic Panic",
+   2900
+  ],
+  "319C": [
+   "Kalila and Dimna in the Logging Industry",
+   2100
+  ],
+  "1083E": [
+   "The Fair Nut and Rectangles",
+   2400
+  ],
+  "678F": [
+   "Lena and Queries",
+   2500
+  ],
+  "932F": [
+   "Escape Through Leaf",
+   2700
+  ],
+  "1575M": [
+   "Managing Telephone Poles",
+   2400
+  ],
+  "605C": [
+   "Freelancer's Dreams",
+   2400
+  ],
+  "535E": [
+   "Tavas and Pashmaks",
+   2600
+  ],
+  "107E": [
+   "Darts",
+   2700
+  ],
+  "372E": [
+   "Drawing Circles is Fun",
+   3000
+  ],
+  "77E": [
+   "Martian Food",
+   2800
+  ],
+  "933C": [
+   "A Colourful Prospect",
+   2700
+  ],
+  "1220G": [
+   "Geolocation",
+   3400
+  ],
+  "223E": [
+   "Planar Graph",
+   3000
+  ],
+  "89D": [
+   "Space mines",
+   2500
+  ],
+  "65C": [
+   "Harry Potter and the Golden Snitch",
+   2100
+  ],
+  "1375I": [
+   "Cubic Lattice",
+   3500
+  ],
+  "618C": [
+   "Constellation",
+   1600
+  ],
+  "1578I": [
+   "Interactive Rays",
+   3300
+  ]
+ },
+ "cses": {
+  "2189": [
+   "Point Location Test",
+   0
+  ],
+  "2190": [
+   "Line Segment Intersection",
+   0
+  ],
+  "2191": [
+   "Polygon Area",
+   0
+  ],
+  "2192": [
+   "Point in Polygon",
+   0
+  ],
+  "2193": [
+   "Polygon Lattice Points",
+   0
+  ],
+  "2195": [
+   "Convex Hull",
+   0
+  ],
+  "2194": [
+   "Minimum Euclidean Distance",
+   0
+  ],
+  "1741": [
+   "Area of Rectangles",
+   0
+  ],
+  "1740": [
+   "Intersection Points",
+   0
+  ],
+  "3410": [
+   "Maximum Manhattan Distances",
+   0
+  ]
+ },
+ "lc": {
+  "sort_points_by_argument": [
+   "Sort Points by Argument",
+   0
+  ],
+  "static_convex_hull": [
+   "Static Convex Hull",
+   0
+  ],
+  "convex_layers": [
+   "Convex Layers",
+   0
+  ],
+  "furthest_pair": [
+   "Furthest Pair",
+   0
+  ],
+  "minimum_enclosing_circle": [
+   "Minimum Enclosing Circle",
+   0
+  ],
+  "euclidean_mst": [
+   "Euclidean MST",
+   0
+  ]
+ }
+}
